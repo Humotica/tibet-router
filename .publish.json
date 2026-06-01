@@ -1,0 +1,16 @@
+{
+  "package": "tibet-router",
+  "registries": {
+    "pypi": {
+      "url": "https://pypi.org/project/tibet-router/",
+      "version": "0.1.1",
+      "deprecated": true
+    }
+  },
+  "publish": {
+    "pypi": {
+      "command": "cd /srv/jtel-stack/packages/tibet-router && python -m build && twine upload dist/*",
+      "auth": "~/.pypirc [pypi] token"
+    }
+  }
+}

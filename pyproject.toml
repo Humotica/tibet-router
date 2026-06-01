@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tibet-router"
+version = "0.1.2"
+description = "DEPRECATED: Use tibet-llm-router instead. This package name is reserved for TIBET token routing."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "J. van de Meent", email = "jasper@humotica.com"},
+    {name = "R. AI", email = "root_idd@humotica.nl"},
+]
+keywords = [
+    "llm", "router", "ollama", "qwen", "llama", "ai", "ml",
+    "tibet", "provenance", "auto-routing", "model-selection"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "tibet-llm-router>=0.1.0",
+    "tibet-core>=0.5.0b2",
+    "jis-core>=0.4.0b1",
+]
+
+[project.optional-dependencies]
+tibet = ["tibet-core>=0.2.0"]
+full = ["tibet-core>=0.2.0", "rich>=13.0.0"]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.urls]
+Homepage = "https://humotica.com"
+Repository = "https://github.com/humotica/tibet-router"
+Documentation = "https://humotica.com/docs/tibet-router"
+
+[project.scripts]
+llm-router = "llm_router.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_router"]
